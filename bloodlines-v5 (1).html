@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOODLINES — Daughter by Blood. Stranger by Will.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#c0392b;--deep:#8b0000;--blood:#6b0000;
+  --blk:#040404;--nblk:#0c0c0c;--dk:#161616;--dk2:#1e1e1e;
+  --ash:#2e2e2e;--mid:#5a5a5a;
+  --cream:#f0e8dc;--off:#ddd0c0;--gold:#d4aa55;
+  --body:#cfc5b8;--dim:#9e9488;--faint:#6e6860;
+  --serif:'Crimson Pro',Georgia,serif;
+  --mono:'Space Mono',monospace;
+  --display:'Bebas Neue',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--blk);color:var(--cream);font-family:var(--serif);overflow-x:hidden;cursor:none;}
+::selection{background:var(--red);color:#fff;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--blk);}
+::-webkit-scrollbar-thumb{background:var(--red);}
+
+/* CURSOR */
+#cd{position:fixed;width:7px;height:7px;background:var(--red);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);}
+#cr{position:fixed;width:26px;height:26px;border:1px solid rgba(192,57,43,.55);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .18s,height .18s;}
+
+/* SCROLL PROGRESS */
+#prog{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--deep),var(--red),#f07060);z-index:2000;box-shadow:0 0 10px var(--red);}
+
+/* NAV */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:rgba(4,4,4,.94);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--ash);
+  transform:translateY(-100%);transition:transform .38s ease;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.7rem 2rem;
+}
+#nav.up{transform:translateY(0);}
+.nav-logo{font-family:var(--display);font-size:1.25rem;letter-spacing:.1em;color:var(--red);}
+.nav-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;}
+.nav-links::-webkit-scrollbar{display:none;}
+.nl{font-family:var(--mono);font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding:.5rem .9rem;cursor:pointer;white-space:nowrap;background:none;border:none;transition:color .2s;}
+.nl:hover,.nl.on{color:var(--red);}
+
+/* SECTION BASE */
+.pg{min-height:100vh;padding:7rem 0 5rem;position:relative;}
+.wrap{max-width:1020px;margin:0 auto;padding:0 2.5rem;}
+.lbl{font-family:var(--mono);font-size:.57rem;letter-spacing:.45em;color:var(--red);text-transform:uppercase;display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem;}
+.lbl::before{content:'';display:block;width:14px;height:1px;background:var(--red);}
+.sh{font-family:var(--display);font-size:clamp(2.5rem,7vw,5.5rem);letter-spacing:.05em;color:var(--cream);line-height:.88;margin-bottom:.5rem;}
+.sh span{color:var(--red);}
+.si{font-size:1.18rem;color:var(--body);line-height:1.88;max-width:650px;margin-bottom:3.5rem;}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .68s ease,transform .68s ease;}
+.rv.on{opacity:1;transform:none;}
+.rv2{opacity:0;transform:translateX(-20px);transition:opacity .6s ease,transform .6s ease;}
+.rv2.on{opacity:1;transform:none;}
+
+/* ══════════════════════════════════════
+   PRE-TITLE: CRIME BOARD REVEAL PAGE
+══════════════════════════════════════ */
+#pg-intro{
+  position:fixed;inset:0;z-index:9999;
+  background:#0a0805;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  cursor:none;
+}
+#pg-intro.dismissed{
+  animation:introDismiss 1.2s cubic-bezier(.77,0,.18,1) forwards;
+}
+@keyframes introDismiss{
+  0%{opacity:1;transform:scale(1);}
+  60%{opacity:1;transform:scale(1.04);}
+  100%{opacity:0;transform:scale(1.08);pointer-events:none;}
+}
+
+/* flickering light effect */
+.intro-flicker{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 80% at 50% 40%, rgba(255,220,140,.06) 0%, transparent 70%);
+  animation:lightFlicker 3s infinite;
+}
+@keyframes lightFlicker{
+  0%,100%{opacity:.7;}
+  15%{opacity:.3;}
+  16%{opacity:.9;}
+  17%{opacity:.3;}
+  35%{opacity:.8;}
+  36%{opacity:.2;}
+  37%{opacity:.9;}
+  55%{opacity:.6;}
+  56%{opacity:1;}
+  57%{opacity:.4;}
+  75%{opacity:.85;}
+}
+
+/* overhead lamp */
+.lamp-wrap{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;
+  z-index:4;
+}
+.lamp-cord{width:2px;height:0;background:linear-gradient(#555,#333);animation:lampDrop 1s ease .3s forwards;}
+@keyframes lampDrop{to{height:90px;}}
+.lamp-head{
+  width:120px;height:50px;
+  background:linear-gradient(180deg,#2a2a2a,#1a1a1a);
+  border-radius:0 0 60px 60px;
+  box-shadow:0 0 0 2px #333;
+  opacity:0;animation:fuD .5s ease 1.2s forwards;
+  position:relative;overflow:hidden;
+}
+.lamp-head::after{
+  content:'';position:absolute;bottom:0;left:10%;width:80%;height:8px;
+  background:#d4aa55;opacity:.6;
+  box-shadow:0 0 30px 10px rgba(212,170,85,.4);
+}
+.lamp-cone{
+  width:0;height:0;
+  border-left:200px solid transparent;
+  border-right:200px solid transparent;
+  border-top:400px solid rgba(255,220,140,.03);
+  position:absolute;top:90px;left:50%;transform:translateX(-50%);
+  z-index:2;
+  filter:blur(20px);
+  opacity:0;
+  animation:coneFade 1.5s ease 1.5s forwards;
+}
+@keyframes coneFade{to{opacity:1;}}
+
+/* board background */
+.board-bg{
+  position:absolute;inset:0;z-index:1;
+  background:#120f0a;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(80,60,30,.05) 30px),
+    repeating-linear-gradient(90deg,transparent,transparent 29px,rgba(80,60,30,.05) 30px);
+}
+
+/* WOMAN SILHOUETTE */
+.woman-silhouette{
+  position:absolute;
+  bottom:0;
+  left:50%;transform:translateX(-50%);
+  z-index:3;
+  width:220px;height:500px;
+  opacity:0;
+  animation:womanRise 3s cubic-bezier(.19,1,.22,1) 2s forwards;
+}
+@keyframes womanRise{
+  0%{opacity:0;transform:translateX(-50%) translateY(60px);}
+  40%{opacity:.15;transform:translateX(-50%) translateY(20px);}
+  100%{opacity:.25;transform:translateX(-50%) translateY(0);}
+}
+.woman-silhouette svg{width:100%;height:100%;filter:drop-shadow(0 0 40px rgba(139,0,0,.5));}
+
+/* light beam from above on silhouette */
+.light-beam{
+  position:absolute;
+  top:90px;left:50%;transform:translateX(-50%);
+  width:180px;height:600px;
+  background:linear-gradient(180deg, rgba(255,220,120,.08) 0%, rgba(255,200,80,.03) 40%, transparent 100%);
+  z-index:2;
+  filter:blur(25px);
+  opacity:0;
+  animation:beamFlicker 2s infinite 2s;
+}
+@keyframes beamFlicker{
+  0%,100%{opacity:.8;}
+  20%{opacity:.4;}
+  21%{opacity:1;}
+  22%{opacity:.3;}
+  50%{opacity:.9;}
+  70%{opacity:.5;}
+  71%{opacity:1;}
+}
+
+/* pin cards on intro board — progressively appear */
+.intro-pins{
+  position:absolute;inset:0;z-index:3;
+  pointer-events:none;
+}
+.ipin{
+  position:absolute;
+  background:rgba(240,228,195,.93);
+  border:1px solid #c8b880;
+  padding:1rem 1.2rem;
+  max-width:200px;
+  box-shadow:2px 4px 14px rgba(0,0,0,.7);
+  opacity:0;
+  transform:rotate(var(--rot));
+  font-size:.8rem;color:#1a1000;line-height:1.5;
+}
+.ipin::before{content:'●';position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:.75rem;color:#b03030;}
+.ipin-id{font-family:var(--mono);font-size:.45rem;letter-spacing:.2em;color:#b03030;text-transform:uppercase;margin-bottom:.3rem;}
+.ipin-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.04em;color:#1a1000;}
+.ipin-body{font-size:.72rem;color:#3a2a10;margin-top:.3rem;font-style:italic;}
+
+/* red strings canvas */
+#introCanvas{position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%;}
+
+/* begin btn overlay */
+.intro-begin{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  z-index:10;
+  display:flex;flex-direction:column;align-items:center;gap:1rem;
+  opacity:0;animation:fuD .8s ease 5s forwards;
+}
+.intro-begin-btn{
+  display:inline-flex;align-items:center;gap:.8rem;
+  background:transparent;border:1px solid var(--red);
+  color:var(--cream);font-family:var(--mono);font-size:.68rem;
+  letter-spacing:.25em;text-transform:uppercase;
+  padding:1.1rem 3rem;cursor:pointer;
+  transition:background .3s,box-shadow .3s;position:relative;overflow:hidden;
+}
+.intro-begin-btn::before{content:'';position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s;z-index:-1;}
+.intro-begin-btn:hover::before{transform:scaleX(1);}
+.intro-begin-btn:hover{box-shadow:0 0 40px rgba(192,57,43,.6);}
+.intro-skip{font-family:var(--mono);font-size:.5rem;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;cursor:pointer;background:none;border:none;transition:color .2s;}
+.intro-skip:hover{color:var(--dim);}
+
+/* board label on intro */
+.intro-board-label{
+  position:absolute;top:1.5rem;left:50%;transform:translateX(-50%);
+  z-index:10;
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.45em;color:rgba(200,180,120,.4);
+  text-transform:uppercase;
+  opacity:0;animation:fuD .8s ease 1s forwards;
+  white-space:nowrap;
+}
+
+/* ══════════════════════════════════════
+   TITLE PAGE — NETFLIX STYLE, CLEAN
+══════════════════════════════════════ */
+#pg-title{
+  position:relative;min-height:100vh;overflow:hidden;background:var(--blk);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.tglow{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 55% 45% at 50% 57%,rgba(139,0,0,.28),transparent 70%),radial-gradient(ellipse 55% 28% at 15% 18%,rgba(192,57,43,.07),transparent 60%);}
+.drip-svg{position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;pointer-events:none;}
+.tcnt{position:relative;z-index:3;text-align:center;padding:2rem 1.5rem;}
+.tey{font-family:var(--mono);font-size:.58rem;letter-spacing:.55em;color:var(--red);text-transform:uppercase;margin-bottom:2.5rem;opacity:0;animation:fuD .8s ease 1.2s forwards;}
+.tmain{font-family:var(--display);font-size:clamp(5rem,19vw,14rem);letter-spacing:.06em;line-height:.84;opacity:0;animation:revT 1.5s cubic-bezier(.19,1,.22,1) 1.8s forwards;}
+.tb{color:var(--red);text-shadow:0 0 80px rgba(192,57,43,.7),0 0 160px rgba(139,0,0,.35);display:inline-block;}
+.tl{color:var(--cream);text-shadow:0 0 50px rgba(240,232,220,.12);display:inline-block;}
+.tline{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);margin:2rem auto;animation:wid 1s ease 3.1s forwards;}
+.tsub{font-family:var(--serif);font-style:italic;font-size:clamp(.95rem,2.5vw,1.45rem);color:var(--off);letter-spacing:.12em;opacity:0;animation:fuD .8s ease 3.2s forwards;}
+.ttag{font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;margin-top:.7rem;opacity:0;animation:fuD .8s ease 3.5s forwards;}
+.sbtn{
+  display:inline-flex;align-items:center;gap:.8rem;
+  background:transparent;border:1px solid var(--red);
+  color:var(--cream);font-family:var(--mono);font-size:.68rem;
+  letter-spacing:.25em;text-transform:uppercase;
+  padding:1rem 2.5rem;margin-top:3rem;cursor:pointer;
+  opacity:0;animation:fuD .8s ease 3.8s forwards;
+  transition:background .3s,box-shadow .3s;position:relative;overflow:hidden;
+}
+.sbtn::before{content:'';position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s;z-index:-1;}
+.sbtn:hover::before{transform:scaleX(1);}
+.sbtn:hover{box-shadow:0 0 28px rgba(192,57,43,.45);}
+
+/* CHAPTER CARDS */
+#pg-chapters{background:var(--nblk);}
+.ch-grid{display:flex;flex-wrap:wrap;gap:1px;background:var(--ash);}
+.ch-card{flex:1 1 calc(33.333% - 1px);min-width:280px;}
+@media(max-width:900px){.ch-card{flex:1 1 calc(50% - 1px);}}
+@media(max-width:560px){.ch-card{flex:1 1 100%;}}
+.ch-card{
+  background:var(--dk);padding:2.5rem;position:relative;cursor:pointer;
+  transition:background .22s;overflow:hidden;
+}
+.ch-card:hover{background:var(--dk2);}
+.ch-bar{position:absolute;top:0;left:0;width:3px;height:0;background:var(--red);transition:height .45s ease;}
+.ch-card:hover .ch-bar{height:100%;}
+.ch-ep{font-family:var(--mono);font-size:.5rem;letter-spacing:.35em;color:var(--red);text-transform:uppercase;margin-bottom:.8rem;}
+.ch-title{font-family:var(--display);font-size:1.8rem;letter-spacing:.05em;color:var(--cream);margin-bottom:.5rem;}
+.ch-sub{font-size:1rem;color:var(--dim);font-style:italic;margin-bottom:1rem;}
+.ch-desc{font-size:1.05rem;color:var(--body);line-height:1.82;}
+.ch-runtime{font-family:var(--mono);font-size:.5rem;color:var(--faint);letter-spacing:.18em;text-transform:uppercase;margin-top:1.2rem;}
+
+/* NUMBERS */
+#pg-numbers{background:var(--blk);}
+.num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ash);}
+@media(max-width:700px){.num-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:440px){.num-grid{grid-template-columns:1fr;}}
+.nc{background:var(--dk);padding:2.8rem 2rem;text-align:center;cursor:pointer;position:relative;overflow:hidden;transition:background .22s;}
+.nc::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.nc:hover{background:var(--dk2);}
+.nc:hover::after{transform:scaleX(1);}
+.ncv{font-family:var(--display);font-size:clamp(2.8rem,6vw,5rem);color:var(--red);line-height:1;margin-bottom:.5rem;text-shadow:0 0 28px rgba(192,57,43,.35);transition:transform .28s,text-shadow .28s;}
+.nc:hover .ncv{transform:scale(1.09);text-shadow:0 0 60px rgba(192,57,43,.65);}
+.ncl{font-size:1.05rem;color:var(--cream);line-height:1.5;margin-bottom:.7rem;}
+.ncs{font-family:var(--mono);font-size:.52rem;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;}
+.nch{font-family:var(--mono);font-size:.48rem;color:var(--faint);letter-spacing:.14em;text-transform:uppercase;margin-top:.7rem;}
+
+/* modal */
+.mov{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:800;display:flex;align-items:center;justify-content:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity .3s;}
+.mov.open{opacity:1;pointer-events:all;}
+.mbox{background:var(--dk);border:1px solid var(--red);max-width:640px;width:100%;padding:3rem;position:relative;transform:translateY(18px) scale(.97);transition:transform .32s;}
+.mov.open .mbox{transform:none;}
+.mcl{position:absolute;top:1.2rem;right:1.2rem;font-family:var(--mono);font-size:.57rem;color:var(--dim);cursor:pointer;background:none;border:none;letter-spacing:.14em;transition:color .2s;}
+.mcl:hover{color:var(--red);}
+.mnum{font-family:var(--display);font-size:5rem;color:var(--red);line-height:1;margin-bottom:.4rem;}
+.mtit{font-family:var(--display);font-size:1.75rem;letter-spacing:.05em;color:var(--cream);margin-bottom:1.5rem;}
+.mbod{font-size:1.1rem;color:var(--body);line-height:1.88;margin-bottom:1.5rem;}
+.msrc{font-family:var(--mono);font-size:.57rem;color:var(--dim);letter-spacing:.09em;text-transform:uppercase;border-top:1px solid var(--ash);padding-top:1rem;}
+
+/* ══════════════════════════════════════
+   CRIME BOARD — ENHANCED
+══════════════════════════════════════ */
+#pg-board{background:#070502;position:relative;overflow:hidden;}
+.board-outer{
+  position:relative;overflow:hidden;
+  background:#1c1408;
+  border:2px solid #3a2a12;
+  box-shadow:0 0 0 8px #0d0905, 0 0 0 10px #2a1e0a, inset 0 0 80px rgba(0,0,0,.5);
+}
+.board-outer::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 31px,rgba(100,75,30,.07) 32px),
+    repeating-linear-gradient(90deg,transparent,transparent 31px,rgba(100,75,30,.07) 32px),
+    radial-gradient(circle at 25% 30%,rgba(180,130,60,.04) 0%,transparent 50%),
+    radial-gradient(circle at 75% 70%,rgba(160,110,40,.03) 0%,transparent 50%);
+}
+.board-inner{padding:2.5rem;position:relative;z-index:1;}
+
+.board-lamp-wrap{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;
+  z-index:5;pointer-events:none;
+}
+.board-lamp-cord{width:2px;height:70px;background:linear-gradient(#444,#2a2a2a);}
+.board-lamp-head{
+  width:100px;height:42px;background:linear-gradient(180deg,#282828,#181818);
+  border-radius:0 0 50px 50px;box-shadow:0 0 0 1px #333;
+  position:relative;overflow:hidden;
+}
+.board-lamp-head::after{
+  content:'';position:absolute;bottom:0;left:10%;width:80%;height:6px;
+  background:#d4aa55;opacity:.55;
+  box-shadow:0 0 24px 8px rgba(212,170,85,.35);
+}
+.board-lamp-cone{
+  position:absolute;top:112px;left:50%;transform:translateX(-50%);
+  width:0;height:0;
+  border-left:280px solid transparent;
+  border-right:280px solid transparent;
+  border-top:500px solid rgba(255,220,120,.025);
+  filter:blur(30px);z-index:2;pointer-events:none;
+  animation:boardBeamPulse 4s ease-in-out infinite;
+}
+@keyframes boardBeamPulse{
+  0%,100%{opacity:.9;}25%{opacity:.4;}26%{opacity:1;}27%{opacity:.3;}
+  50%{opacity:.85;}75%{opacity:.5;}76%{opacity:1;}
+}
+.board-hdr{text-align:center;padding:2.5rem 2rem 1.5rem;position:relative;}
+.board-hdr-title{
+  font-family:var(--display);font-size:clamp(2.2rem,5.5vw,4.5rem);
+  letter-spacing:.12em;color:#e8d8b0;
+  text-shadow:0 0 30px rgba(212,170,85,.15);
+  animation:titleFlicker 8s ease-in-out infinite 1s;
+}
+@keyframes titleFlicker{
+  0%,100%{opacity:1;}10%{opacity:.85;}11%{opacity:1;}12%{opacity:.4;}13%{opacity:1;}14%{opacity:.95;}
+  40%{opacity:1;}55%{opacity:.7;}56%{opacity:1;}57%{opacity:.5;}58%{opacity:1;}
+}
+.board-hdr-sub{font-family:var(--mono);font-size:.55rem;letter-spacing:.35em;color:#7a6a40;text-transform:uppercase;margin-top:.6rem;}
+
+.board-silhouette{
+  position:absolute;bottom:0;right:0;
+  width:200px;height:480px;
+  z-index:0;pointer-events:none;
+  opacity:0;
+  animation:boardSilRise 2.5s cubic-bezier(.19,1,.22,1) .5s forwards;
+}
+@keyframes boardSilRise{0%{opacity:0;transform:translateY(60px);}100%{opacity:.32;transform:translateY(0);}}
+.board-silhouette svg{width:100%;height:100%;filter:drop-shadow(-8px 0 30px rgba(139,0,0,.8)) drop-shadow(-20px 10px 50px rgba(80,0,0,.9)) drop-shadow(0 20px 40px rgba(0,0,0,.95));}
+
+.board-light-beam{
+  position:absolute;top:0;right:0;
+  width:200px;height:100%;
+  background:linear-gradient(180deg,rgba(255,180,80,.09) 0%,rgba(255,150,50,.05) 40%,transparent 100%);
+  z-index:1;pointer-events:none;filter:blur(18px);
+  animation:boardBeamPulse 4s ease-in-out infinite 1s;
+}
+
+.board-canvas-wrap{position:relative;}
+#boardCanvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2;}
+
+.board-pins{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;position:relative;z-index:3;}
+@media(max-width:750px){.board-pins{grid-template-columns:1fr 1fr;}}
+@media(max-width:460px){.board-pins{grid-template-columns:1fr;}}
+
+/* Enhanced pin cards */
+.pin-card{
+  background:linear-gradient(165deg,#f6eedd,#eddfc0);
+  border:1px solid #c8ae72;
+  padding:1.4rem 1.5rem 1.6rem;
+  position:relative;cursor:pointer;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;
+  box-shadow:2px 5px 18px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.3);
+  opacity:0;
+  transform:translateY(22px) rotate(var(--rot,0deg));
+}
+.pin-card.pinned{opacity:1;transform:translateY(0) rotate(var(--rot,0deg));}
+.pin-card:hover{transform:translateY(-5px) rotate(calc(var(--rot,0deg) - .5deg)) !important;box-shadow:6px 14px 30px rgba(0,0,0,.72);}
+.pin-card::before{
+  content:'';position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#e05050,#8b0000);
+  box-shadow:0 2px 6px rgba(0,0,0,.6),0 0 8px rgba(176,48,48,.4);
+}
+.pin-card::after{
+  content:'';position:absolute;bottom:0;right:0;
+  border-style:solid;border-width:0 0 12px 12px;
+  border-color:transparent transparent rgba(0,0,0,.1) transparent;
+}
+.pc-id{
+  font-family:var(--mono);font-size:.45rem;letter-spacing:.28em;
+  color:#9a2a2a;text-transform:uppercase;margin-bottom:.5rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.pc-id::after{content:'';display:block;height:1px;flex:1;background:rgba(154,42,42,.22);}
+.pc-title{font-family:'Bebas Neue',sans-serif;font-size:1.22rem;letter-spacing:.05em;color:#160c00;line-height:1.05;margin-bottom:.3rem;}
+.pc-loc{font-size:.78rem;color:#503818;font-style:italic;margin-bottom:.75rem;line-height:1.4;}
+.pc-body{font-size:.84rem;color:#281c06;line-height:1.73;}
+.pc-status{
+  font-family:var(--mono);font-size:.43rem;letter-spacing:.16em;text-transform:uppercase;
+  padding:.22rem .55rem;margin-top:.9rem;display:inline-block;border:1px solid;
+}
+.ps-r{color:#9a1e1e;border-color:rgba(154,30,30,.32);background:rgba(154,30,30,.06);}
+.ps-u{color:#7a5510;border-color:rgba(122,85,16,.32);background:rgba(122,85,16,.06);}
+.ps-s{color:#2a5534;border-color:rgba(42,85,52,.32);background:rgba(42,85,52,.06);}
+.ps-p{color:#7a4200;border-color:rgba(122,66,0,.32);background:rgba(122,66,0,.06);}
+
+.pin-counter{
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.3em;color:#7a6a38;
+  text-transform:uppercase;text-align:center;margin-bottom:1.8rem;
+}
+#pinCountNum{color:#c8a840;font-size:.9rem;}
+
+.board-quote{text-align:center;margin-top:2.5rem;padding:2rem 2rem 0;border-top:1px solid #2e2010;}
+.board-quote p{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:#c0aa70;max-width:560px;margin:0 auto;line-height:1.75;}
+.board-quote cite{font-family:var(--mono);font-size:.52rem;color:#6a5520;letter-spacing:.16em;text-transform:uppercase;display:block;margin-top:.9rem;font-style:normal;}
+
+/* INTERVIEWS */
+#pg-voices{background:var(--nblk);}
+.vi-layout{display:grid;grid-template-columns:250px 1fr;gap:2rem;}
+@media(max-width:700px){.vi-layout{grid-template-columns:1fr;}}
+.subj-list{display:flex;flex-direction:column;gap:1px;background:var(--ash);}
+.sj{background:var(--dk);padding:1.4rem 1.5rem;cursor:pointer;border:none;text-align:left;transition:background .2s;display:flex;flex-direction:column;gap:.35rem;border-left:3px solid transparent;}
+.sj:hover{background:var(--dk2);}
+.sj.on{background:var(--dk2);border-left-color:var(--red);}
+.sj-ch{font-family:var(--mono);font-size:.48rem;letter-spacing:.28em;color:var(--red);text-transform:uppercase;margin-bottom:.2rem;}
+.sj-name{font-family:var(--display);font-size:1.1rem;letter-spacing:.05em;color:var(--cream);}
+.sj-meta{font-family:var(--mono);font-size:.5rem;color:var(--dim);letter-spacing:.07em;text-transform:uppercase;line-height:1.7;}
+
+.vp{background:var(--dk);border:1px solid var(--ash);padding:2.5rem;min-height:480px;display:flex;flex-direction:column;}
+.vp-hdr{border-bottom:1px solid var(--ash);padding-bottom:1.5rem;margin-bottom:1.5rem;}
+.vp-ch{font-family:var(--mono);font-size:.52rem;letter-spacing:.3em;color:var(--red);text-transform:uppercase;margin-bottom:.4rem;}
+.vp-name{font-family:var(--display);font-size:1.7rem;letter-spacing:.05em;color:var(--cream);}
+.vp-tagline{font-size:1rem;color:var(--body);font-style:italic;margin-top:.3rem;line-height:1.5;}
+.vp-meta{font-family:var(--mono);font-size:.55rem;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;margin-top:.4rem;}
+
+.q-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;}
+.qb{font-family:var(--mono);font-size:.53rem;letter-spacing:.14em;text-transform:uppercase;padding:.5rem .95rem;background:none;border:1px solid var(--ash);color:var(--dim);cursor:pointer;transition:all .2s;}
+.qb:hover{border-color:var(--mid);color:var(--cream);}
+.qb.on{border-color:var(--red);color:var(--red);}
+
+.qa-q{font-family:var(--mono);font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:.8rem;min-height:2.2rem;line-height:1.5;}
+.qa-a{font-size:1.15rem;color:var(--cream);line-height:1.96;font-style:italic;min-height:110px;}
+.tcur{display:inline-block;width:2px;height:1em;background:var(--red);vertical-align:middle;animation:blink .7s step-end infinite;margin-left:2px;}
+@keyframes blink{50%{opacity:0;}}
+
+.hear-btn{display:inline-flex;align-items:center;gap:.6rem;background:none;border:1px solid var(--red);color:var(--red);font-family:var(--mono);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;padding:.6rem 1.2rem;cursor:pointer;margin-top:1.2rem;transition:background .2s,color .2s;}
+.hear-btn:hover,.hear-btn.sp{background:var(--red);color:var(--cream);}
+.hear-btn svg{width:13px;height:13px;fill:currentColor;}
+.vstat{font-family:var(--mono);font-size:.5rem;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:.5rem;height:1rem;}
+
+/* THE QUESTION */
+#pg-question{background:var(--blk);}
+.q-stage{border:1px solid var(--ash);background:var(--dk);padding:4rem;text-align:center;max-width:750px;margin:0 auto 3rem;}
+.q-card-label{font-family:var(--mono);font-size:.55rem;letter-spacing:.35em;color:var(--red);text-transform:uppercase;margin-bottom:2rem;}
+.q-card-text{font-family:var(--serif);font-size:clamp(1.3rem,3vw,2rem);font-style:italic;color:var(--cream);line-height:1.65;}
+.vote-wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;max-width:650px;margin:3rem auto 0;}
+.vote-col{text-align:center;}
+.vote-label{font-family:var(--display);font-size:3rem;letter-spacing:.1em;margin-bottom:.5rem;}
+.vote-no .vote-label{color:var(--red);}
+.vote-yes .vote-label{color:#82c4a8;}
+.vote-pct{font-family:var(--display);font-size:2rem;color:var(--cream);}
+.vote-sub{font-family:var(--mono);font-size:.55rem;color:var(--body);letter-spacing:.14em;text-transform:uppercase;margin-top:.3rem;line-height:1.6;}
+.vote-divider{font-family:var(--display);font-size:1.5rem;color:var(--mid);}
+.vote-bar-wrap{margin-top:2rem;max-width:650px;margin-left:auto;margin-right:auto;}
+.vote-bar{height:6px;background:var(--ash);border-radius:3px;overflow:hidden;margin-top:1rem;}
+.vote-bar-fill{height:100%;background:linear-gradient(90deg,var(--red),#82c4a8);border-radius:3px;width:0;transition:width 1.5s cubic-bezier(.25,1,.25,1);}
+
+/* DATA / SURVEY FINDINGS — more readable card layout */
+#pg-data{background:var(--nblk);}
+.survey-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1.5rem;
+}
+.survey-card{
+  background:var(--dk);border:1px solid var(--ash);
+  padding:0;position:relative;overflow:hidden;
+  transition:border-color .25s,box-shadow .25s;
+}
+.survey-card:hover{border-color:rgba(192,57,43,.4);box-shadow:0 4px 24px rgba(0,0,0,.35);}
+.sc-accent{height:3px;background:linear-gradient(90deg,var(--red),transparent);}
+.sc-num{
+  font-family:var(--display);font-size:3.2rem;letter-spacing:.05em;
+  color:var(--red);line-height:1;
+  padding:1.5rem 2rem .3rem;
+  text-shadow:0 0 20px rgba(192,57,43,.25);
+}
+.sc-title{
+  font-family:var(--display);font-size:1.25rem;letter-spacing:.05em;
+  color:var(--cream);padding:0 2rem .5rem;line-height:1.15;
+}
+.sc-divider{height:1px;background:var(--ash);margin:0 2rem;}
+.sc-body{font-size:1rem;color:var(--body);line-height:1.82;padding:1rem 2rem 1.5rem;}
+.sc-source{
+  font-family:var(--mono);font-size:.48rem;color:var(--faint);
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.8rem 2rem 1.2rem;border-top:1px solid var(--ash);
+  display:flex;align-items:center;gap:.5rem;
+}
+.sc-source::before{content:'SRC';color:var(--red);font-size:.42rem;letter-spacing:.2em;}
+
+/* single full-width finding card */
+.survey-card.wide{grid-column:1/-1;}
+
+/* survey section intro bar */
+.survey-intro-bar{
+  display:flex;align-items:center;gap:2rem;
+  background:var(--dk);border:1px solid var(--ash);
+  padding:1.5rem 2rem;margin-bottom:2rem;
+}
+.sib-num{font-family:var(--display);font-size:2.5rem;color:var(--red);}
+.sib-text{font-size:1.05rem;color:var(--body);line-height:1.6;}
+
+/* TIMELINE */
+#pg-tl{background:var(--blk);}
+.tl{position:relative;padding-left:3rem;}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(var(--ash),var(--red) 50%,var(--ash));}
+.tli{position:relative;padding:0 0 3.5rem 2.5rem;opacity:0;transform:translateX(-18px);transition:opacity .6s ease,transform .6s ease;}
+.tli.on{opacity:1;transform:none;}
+.tl-dot{position:absolute;left:-4px;top:.4rem;width:9px;height:9px;border-radius:50%;border:2px solid var(--red);background:var(--blk);transition:background .3s;}
+.tli.on .tl-dot{background:var(--red);}
+.tl-age{font-family:var(--display);font-size:1.8rem;letter-spacing:.05em;color:var(--red);margin-bottom:.2rem;line-height:1;}
+.tl-et{font-family:var(--display);font-size:1.2rem;letter-spacing:.04em;color:var(--cream);margin-bottom:.5rem;}
+.tl-d{font-size:1.08rem;color:var(--body);line-height:1.85;max-width:610px;}
+.tl-n{font-family:var(--mono);font-size:.57rem;color:var(--dim);letter-spacing:.08em;margin-top:.6rem;font-style:italic;}
+
+/* CLOSING LETTER */
+#pg-letter{background:var(--nblk);text-align:center;}
+.letter-paper{background:rgba(240,232,215,.04);border:1px solid var(--ash);max-width:680px;margin:0 auto;padding:4rem;position:relative;}
+.letter-paper::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent);}
+.letter-to{font-family:var(--mono);font-size:.58rem;letter-spacing:.35em;color:var(--red);text-transform:uppercase;margin-bottom:1.5rem;}
+.letter-body{font-size:1.15rem;color:var(--cream);line-height:1.95;text-align:left;margin-bottom:2rem;}
+.letter-sig{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--gold);text-align:center;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--ash);}
+
+.laws-list{display:flex;flex-direction:column;gap:1px;background:var(--ash);max-width:640px;margin:3rem auto;}
+.law-row{background:var(--dk);padding:1.7rem 2.5rem;display:flex;align-items:flex-start;gap:1.5rem;}
+.law-icon{font-size:1.1rem;color:var(--red);flex-shrink:0;padding-top:.2rem;}
+.law-txt{font-size:1.05rem;color:var(--body);line-height:1.75;}
+.law-txt strong{color:var(--cream);}
+
+.big-stat{font-family:var(--display);font-size:clamp(3.5rem,12vw,9rem);color:var(--red);line-height:1;text-shadow:0 0 70px rgba(192,57,43,.45);margin:2.5rem 0;}
+.big-stat-sub{font-family:var(--mono);font-size:.65rem;letter-spacing:.28em;color:var(--dim);text-transform:uppercase;margin-bottom:3rem;}
+
+.res-box{border:1px solid var(--ash);max-width:560px;margin:3rem auto;text-align:left;}
+.res-hdr{background:var(--dk);padding:1.1rem 2rem;font-family:var(--mono);font-size:.57rem;letter-spacing:.3em;color:var(--red);text-transform:uppercase;}
+.res-row{padding:1.2rem 2rem;border-top:1px solid var(--ash);display:flex;gap:1rem;align-items:flex-start;}
+.res-arr{color:var(--red);font-size:1.2rem;flex-shrink:0;}
+.res-n{font-size:1rem;color:var(--cream);margin-bottom:.2rem;}
+.res-d{font-size:.95rem;color:var(--body);margin:.2rem 0 .35rem;}
+.res-a{font-family:var(--mono);font-size:.58rem;color:var(--gold);text-decoration:none;letter-spacing:.04em;}
+
+/* CREDITS */
+#pg-credits{background:var(--blk);border-top:1px solid var(--ash);padding:6rem 0 4rem;text-align:center;}
+.cred-main{font-family:var(--display);font-size:clamp(1.5rem,5vw,4rem);letter-spacing:.1em;color:var(--red);margin-bottom:.4rem;}
+.cred-sub{font-family:var(--mono);font-size:.57rem;letter-spacing:.28em;color:var(--dim);text-transform:uppercase;margin-bottom:4rem;}
+.cred-section{font-family:var(--mono);font-size:.55rem;letter-spacing:.35em;color:var(--red);text-transform:uppercase;margin:2.5rem 0 1rem;}
+.cred-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem;margin-bottom:1rem;}
+.cp{display:flex;flex-direction:column;align-items:center;gap:.5rem;}
+.cp-av{width:66px;height:66px;border-radius:50%;border:1px solid var(--ash);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.4rem;color:var(--red);background:var(--dk);transition:border-color .3s;}
+.cp:hover .cp-av{border-color:var(--red);}
+.cp-name{font-family:var(--serif);font-size:1.12rem;color:var(--cream);letter-spacing:.03em;}
+.cp-role{font-family:var(--mono);font-size:.5rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;}
+.cred-txt{font-family:var(--mono);font-size:.57rem;letter-spacing:.13em;color:var(--dim);text-transform:uppercase;line-height:2.3;max-width:520px;margin:2rem auto 0;}
+.cred-ack{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--body);line-height:1.8;max-width:560px;margin:2rem auto;text-align:center;}
+.cred-final-quote{font-family:var(--display);font-size:2rem;letter-spacing:.08em;color:var(--cream);margin-top:3rem;}
+.cred-final-sub{font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--dim);margin-top:.4rem;}
+
+/* SEPARATOR */
+.red-rule{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);margin:3rem 0;}
+.full-quote{background:var(--blood);padding:5rem 3rem;text-align:center;position:relative;overflow:hidden;}
+.full-quote::before{content:'"';position:absolute;top:-3rem;left:1rem;font-family:var(--display);font-size:16rem;color:rgba(0,0,0,.18);line-height:1;pointer-events:none;}
+.full-quote p{font-size:clamp(1.2rem,3vw,1.9rem);font-style:italic;color:var(--cream);line-height:1.65;max-width:680px;margin:0 auto;position:relative;}
+.full-quote cite{display:block;font-family:var(--mono);font-size:.57rem;color:rgba(255,255,255,.38);letter-spacing:.2em;text-transform:uppercase;margin-top:1.5rem;font-style:normal;}
+
+/* KEYFRAMES */
+@keyframes fuD{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+@keyframes revT{0%{opacity:0;transform:scaleY(1.25) scaleX(.88);filter:blur(18px);}100%{opacity:1;transform:none;filter:blur(0);}}
+@keyframes wid{to{width:280px;}}
+</style>
+</head>
+<body>
+
+<div id="cd"></div><div id="cr"></div>
+<div id="prog"></div>
+
+<!-- ████████████████████████████████████████
+     PRE-TITLE: CRIME BOARD WITH SILHOUETTE
+████████████████████████████████████████ -->
+<div id="pg-intro">
+  <div class="board-bg"></div>
+  <div class="intro-flicker"></div>
+  
+  <!-- Overhead lamp -->
+  <div class="lamp-wrap">
+    <div class="lamp-cord"></div>
+    <div class="lamp-head"></div>
+  </div>
+  <div class="lamp-cone"></div>
+  <div class="light-beam"></div>
+
+  <!-- Board label -->
+  <div class="intro-board-label">EVIDENCE BOARD — CLASSIFIED — PAKISTAN</div>
+  
+  <!-- Red strings canvas -->
+  <canvas id="introCanvas"></canvas>
+
+  <!-- Pin cards positioned around the board -->
+  <div class="intro-pins" id="introPins">
+    <!-- pins injected by JS -->
+  </div>
+
+  <!-- Woman silhouette SVG -->
+  <div class="woman-silhouette">
+    <svg viewBox="0 0 220 500" xmlns="http://www.w3.org/2000/svg" fill="#1a0505">
+      <!-- body silhouette: head, dupatta, torso, dress -->
+      <ellipse cx="110" cy="55" rx="28" ry="33" fill="#0d0303"/>
+      <!-- dupatta draping over head/shoulders -->
+      <path d="M70,48 Q55,35 45,60 Q38,85 50,110 Q65,130 90,135 L110,135 L130,135 Q155,130 170,110 Q182,85 175,60 Q165,35 150,48 Q138,30 110,28 Q82,30 70,48Z" fill="#0d0303" opacity=".95"/>
+      <!-- shoulder curve suggesting shalwar kameez -->
+      <path d="M55,115 Q30,140 25,190 Q20,240 28,290 L50,290 Q55,250 60,220 L90,280 Q95,350 93,420 L105,420 L107,290 L113,290 L115,420 L127,420 Q125,350 130,280 L160,220 Q165,250 170,290 L192,290 Q200,240 195,190 Q190,140 165,115 Q145,105 110,102 Q75,105 55,115Z" fill="#0d0303"/>
+      <!-- feet/lower dress -->
+      <path d="M93,420 Q88,460 85,500 L105,500 L107,420Z" fill="#0d0303"/>
+      <path d="M127,420 Q132,460 135,500 L115,500 L113,420Z" fill="#0d0303"/>
+      <!-- subtle highlight to create depth -->
+      <path d="M100,115 Q90,160 92,210 Q93,250 95,290" stroke="rgba(139,0,0,.15)" stroke-width="8" fill="none"/>
+    </svg>
+  </div>
+
+
+</div>
+
+<!-- ████████████████████████████████████████
+     TITLE PAGE — NETFLIX STYLE, CLEAN
+████████████████████████████████████████ -->
+<section id="pg-title">
+  <div class="tglow"></div>
+  <svg class="drip-svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs><filter id="g"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <g opacity=".58" filter="url(#g)">
+      <rect x="88" y="0" width="2.2" height="0" fill="#8b0000"><animate attributeName="height" from="0" to="165" dur="1.9s" begin="2s" fill="freeze"/></rect>
+      <ellipse cx="89" cy="168" rx="5.5" ry="9" fill="#6b0000" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".3s" begin="3.8s" fill="freeze"/><animate attributeName="ry" from="5" to="13" dur=".9s" begin="3.8s" fill="freeze"/></ellipse>
+      <rect x="215" y="0" width="1.5" height="0" fill="#c0392b"><animate attributeName="height" from="0" to="255" dur="2.5s" begin="2.3s" fill="freeze"/></rect>
+      <ellipse cx="215.75" cy="258" rx="4" ry="7" fill="#8b0000" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".3s" begin="4.7s" fill="freeze"/></ellipse>
+      <rect x="378" y="0" width="2.5" height="0" fill="#8b0000"><animate attributeName="height" from="0" to="120" dur="1.5s" begin="1.9s" fill="freeze"/></rect>
+      <ellipse cx="379" cy="123" rx="5" ry="9" fill="#6b0000" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".3s" begin="3.3s" fill="freeze"/></ellipse>
+      <rect x="552" y="0" width="1.2" height="0" fill="#c0392b"><animate attributeName="height" from="0" to="315" dur="2.9s" begin="2.1s" fill="freeze"/></rect>
+      <ellipse cx="552.6" cy="318" rx="4" ry="7" fill="#8b0000" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".3s" begin="4.9s" fill="freeze"/></ellipse>
+      <rect x="718" y="0" width="2" height="0" fill="#8b0000"><animate attributeName="height" from="0" to="195" dur="2.2s" begin="2.6s" fill="freeze"/></rect>
+      <ellipse cx="719" cy="198" rx="5" ry="9" fill="#6b0000" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".3s" begin="4.7s" fill="freeze"/></ellipse>
+      <rect x="882" y="0" width="1.5" height="0" fill="#c0392b"><animate attributeName="height" from="0" to="142" dur="1.7s" begin="2.8s" fill="freeze"/></rect>
+      <rect x="1050" y="0" width="2" height="0" fill="#8b0000"><animate attributeName="height" from="0" to="212" dur="2.1s" begin="2.2s" fill="freeze"/></rect>
+      <ellipse cx="1051" cy="215" rx="5" ry="9" fill="#6b0000" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".3s" begin="4.2s" fill="freeze"/></ellipse>
+      <rect x="148" y="0" width=".9" height="0" fill="#5a0000"><animate attributeName="height" from="0" to="85" dur="1.1s" begin="3s" fill="freeze"/></rect>
+      <rect x="458" y="0" width=".8" height="0" fill="#5a0000"><animate attributeName="height" from="0" to="65" dur="1s" begin="3.3s" fill="freeze"/></rect>
+      <rect x="803" y="0" width=".8" height="0" fill="#5a0000"><animate attributeName="height" from="0" to="97" dur="1.2s" begin="3.1s" fill="freeze"/></rect>
+      <rect x="978" y="0" width=".8" height="0" fill="#5a0000"><animate attributeName="height" from="0" to="60" dur=".9s" begin="3.5s" fill="freeze"/></rect>
+      <rect x="1135" y="0" width=".7" height="0" fill="#5a0000"><animate attributeName="height" from="0" to="74" dur="1s" begin="3.7s" fill="freeze"/></rect>
+    </g>
+  </svg>
+  <div class="tcnt">
+    <div class="tey">A Sociology Documentary &nbsp;·&nbsp; Pakistan &nbsp;·&nbsp; Women &amp; Inheritance</div>
+    <h1 class="tmain"><span class="tb">BLOOD</span><span class="tl">LINES</span></h1>
+    <div class="tline"></div>
+    <div class="tsub">Daughters by Blood &nbsp;·&nbsp; Strangers by Will</div>
+    <div class="ttag">97% Inherited Nothing &nbsp;·&nbsp; Their Voices Remain</div>
+    <button class="sbtn" onclick="goTo('pg-chapters')">▶ &nbsp; BEGIN DOCUMENTARY</button>
+  </div>
+</section>
+
+<!-- ████ NAV ████ -->
+<nav id="nav">
+  <div class="nav-logo">BLOODLINES</div>
+  <div class="nav-links">
+    <button class="nl" onclick="goTo('pg-chapters')">Chapters</button>
+    <button class="nl" onclick="goTo('pg-numbers')">Data</button>
+    <button class="nl" onclick="goTo('pg-voices')">Voices</button>
+    <button class="nl" onclick="goTo('pg-question')">The Question</button>
+    <button class="nl" onclick="goTo('pg-data')">Survey</button>
+    <button class="nl" onclick="goTo('pg-tl')">A Life</button>
+    <button class="nl" onclick="goTo('pg-letter')">The Letter</button>
+    <button class="nl" onclick="goTo('pg-credits')">Credits</button>
+  </div>
+</nav>
+
+<!-- ████ PART ONE — CHAPTERS ████ -->
+<section class="pg" id="pg-chapters" style="background:var(--nblk);">
+  <div class="wrap">
+    <div class="lbl rv">Documentary Treatment</div>
+    <h2 class="sh rv"><span>WHAT DO YOU CALL</span><br>A LOVE LIKE THAT?</h2>
+    <p class="si rv">A father who braids his daughter's hair through every fever — and does not put her name on anything he leaves behind. This documentary does not search for villains. It sits with something harder.</p>
+    <div class="ch-grid rv">
+      <div class="ch-card" onclick="goTo('pg-voices')"><div class="ch-bar"></div><div class="ch-ep">Chapter 1 · The Deed</div><div class="ch-title">THE DEED</div><div class="ch-sub">A daughter's name, written in love — erased in paper.</div><div class="ch-desc">Three women. Three families. Three deeds. None of them carry her name. The document exists. She does not appear in it.</div><div class="ch-runtime">↗ Click to hear their voices</div></div>
+      <div class="ch-card" onclick="goTo('pg-voices')"><div class="ch-bar"></div><div class="ch-ep">Chapter 2 · The Silence</div><div class="ch-title">THE SILENCE</div><div class="ch-sub">What families don't say at the table.</div><div class="ch-desc">"The inheritance was never discussed. That was the decision." The silence itself was the inheritance — and she received it fully.</div><div class="ch-runtime">↗ Click to hear their voices</div></div>
+      <div class="ch-card" onclick="goTo('pg-voices')"><div class="ch-bar"></div><div class="ch-ep">Chapter 3 · The Justification</div><div class="ch-title">THE JUSTIFICATION</div><div class="ch-sub">When religion and culture become walls.</div><div class="ch-desc">"She was told it was God's will. Nobody checked." The Quran names her. The family did not.</div><div class="ch-runtime">↗ Click to hear their voices</div></div>
+      <div class="ch-card" onclick="goTo('pg-question')"><div class="ch-bar"></div><div class="ch-ep">Chapter 4 · The Question</div><div class="ch-title">THE QUESTION</div><div class="ch-sub">Forty voices. One answer split in two.</div><div class="ch-desc">If she could go back. If she had known. If someone had told her she was allowed to say no — would she have asked?</div><div class="ch-runtime">↗ Click to see the question</div></div>
+      <div class="ch-card" onclick="goTo('pg-letter')"><div class="ch-bar"></div><div class="ch-ep">Chapter 5 · The Letter</div><div class="ch-title">THE LETTER</div><div class="ch-sub">To the women still waiting. To the men still holding.</div><div class="ch-desc">The film ends the way it must — with something addressed directly. Not to a court. Not to a government. To a family.</div><div class="ch-runtime">↗ Click to read the letter</div></div>
+    </div>
+    <div class="full-quote rv" style="margin-top:3rem;">
+      <p>"What do you call a love that holds you through every fever, every fear, every first day — and does not put your name on anything it leaves behind?"</p>
+      <cite>— Opening note, BLOODLINES Documentary Treatment</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ████ THE NUMBERS ████ -->
+<section class="pg" id="pg-numbers" style="background:var(--blk);">
+  <div class="wrap">
+    <div class="lbl rv">The Numbers</div>
+    <h2 class="sh rv"><span>THE</span> NUMBERS</h2>
+    <p class="si rv">Survey results, demographic records, and field research from Pakistan's own institutions. Click any figure to read the full context.</p>
+    <div class="num-grid rv">
+      <div class="nc" onclick="openM(0)"><div class="ncv">97%</div><div class="ncl">of women did not inherit land or housing</div><div class="ncs">Pakistan DHS 2017–18</div><div class="nch">↗ click for full context</div></div>
+      <div class="nc" onclick="openM(1)"><div class="ncv">80%</div><div class="ncl">never received their legal share after the 2011 law</div><div class="ncs">EDI Research</div><div class="nch">↗ click for full context</div></div>
+      <div class="nc" onclick="openM(2)"><div class="ncv">35%</div><div class="ncl">of Pakistanis openly admit women receive no inheritance</div><div class="ncs">Gallup &amp; Gilani Pakistan</div><div class="nch">↗ click for full context</div></div>
+      <div class="nc" onclick="openM(3)"><div class="ncv">70%</div><div class="ncl">of rural working women are in agriculture</div><div class="ncs">International Growth Centre</div><div class="nch">↗ click for full context</div></div>
+      <div class="nc" onclick="openM(4)"><div class="ncv">2%</div><div class="ncl">of those women own the land they farm</div><div class="ncs">International Growth Centre</div><div class="nch">↗ click for full context</div></div>
+      <div class="nc" onclick="openM(5)"><div class="ncv">10,000</div><div class="ncl">estimated "Brides of the Quran" in Sindh alone</div><div class="ncs">IRIN Field Report, 2007</div><div class="nch">↗ click for full context</div></div>
+      <div class="nc" onclick="openM(6)"><div class="ncv">57 yrs</div><div class="ncl">one woman has been in court fighting for her share</div><div class="ncs">Legal Aid Society Pakistan</div><div class="nch">↗ click for full context</div></div>
+      <div class="nc" onclick="openM(7)"><div class="ncv">~0</div><div class="ncl">prosecutions for disinheritance under the 2011 Act</div><div class="ncs">LAS / AGHS</div><div class="nch">↗ click for full context</div></div>
+      <div class="nc" onclick="openM(8)"><div class="ncv">153rd</div><div class="ncl">Pakistan's Global Gender Gap rank out of 156 nations</div><div class="ncs">WEF 2021</div><div class="nch">↗ click for full context</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="mov" id="mov" onclick="closeM(event)">
+  <div class="mbox">
+    <button class="mcl" onclick="closeM()">✕ CLOSE</button>
+    <div class="mnum" id="mNum"></div>
+    <div class="mtit" id="mTit"></div>
+    <div class="mbod" id="mBod"></div>
+    <div class="msrc" id="mSrc"></div>
+  </div>
+</div>
+
+<!-- ████ VOICES / INTERVIEWS ████ -->
+<section class="pg" id="pg-voices" style="background:var(--nblk);">
+  <div class="wrap">
+    <div class="lbl rv">The Interviews</div>
+    <h2 class="sh rv"><span>THE</span> VOICES</h2>
+    <p class="si rv">Subjects are faceless. Identity protected, universality preserved. Click a subject, then click each question — it types itself. Hit "Hear This" to hear their answer aloud.</p>
+    <div class="vi-layout rv">
+      <div>
+        <div class="subj-list" id="subjList">
+          <button class="sj on" onclick="selS(0,this)"><div class="sj-ch">Chapter 1 · The Deed</div><div class="sj-name">SUBJECT 01</div><div class="sj-meta">Punjab · Late 40s<br>Method: Stamp Paper<br>Voice Anonymized</div></button>
+          <button class="sj" onclick="selS(1,this)"><div class="sj-ch">Chapter 2 · The Silence</div><div class="sj-name">SUBJECT 02</div><div class="sj-meta">KPK · Age 38<br>Method: Family Pressure<br>Voice Anonymized</div></button>
+          <button class="sj" onclick="selS(2,this)"><div class="sj-ch">Chapter 4 · The Reckoning</div><div class="sj-name">SUBJECT 03</div><div class="sj-meta">Sindh · Age 67<br>Result: Lives Dependent<br>Voice Anonymized</div></button>
+          <button class="sj" onclick="selS(3,this)"><div class="sj-ch">Expert Testimony</div><div class="sj-name">ATTORNEY</div><div class="sj-meta">Lahore · 14 Yrs Practice<br>Women's Property Law<br>Name Withheld</div></button>
+        </div>
+      </div>
+      <div class="vp" id="vp">
+        <div class="vp-hdr">
+          <div class="vp-ch" id="vpCh">Chapter 1 — The Deed</div>
+          <div class="vp-name" id="vpName">SUBJECT 01 — "I SIGNED IT MYSELF"</div>
+          <div class="vp-tagline" id="vpTag">"The document was signed at a family gathering — in a room full of love. That is the genius of it."</div>
+          <div class="vp-meta" id="vpMeta">Punjab · Late 40s · Voice anonymized · Identity protected</div>
+        </div>
+        <div class="q-btns" id="qBtns"></div>
+        <div>
+          <div class="qa-q" id="qaQ"><span id="qaQT"></span><span class="tcur" id="qcur" style="display:none"></span></div>
+          <div class="qa-a" id="qaA"></div>
+          <button class="hear-btn" id="hearBtn" onclick="speakA()" style="display:none"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg> Hear This</button>
+          <div class="vstat" id="vstat"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ THE QUESTION ████ -->
+<section class="pg" id="pg-question" style="background:var(--blk);">
+
+<!-- ████ CRIME BOARD / CASE EVIDENCE ████ -->
+<section class="pg" id="pg-board" style="background:#070502;padding-bottom:0;">
+  <div class="wrap">
+    <div class="lbl rv" style="color:#c8a840;"><span style="background:#c8a840;"></span>Case Evidence</div>
+    <h2 class="sh rv" style="color:#e8d8b0;"><span style="color:#c0392b;">CASE</span> EVIDENCE</h2>
+    <p class="si rv" style="color:#a89060;">Documented disinheritance &nbsp;·&nbsp; Pakistan &nbsp;·&nbsp; Reported &amp; Unreported</p>
+  </div>
+
+  <div class="wrap" style="position:relative;">
+    <!-- Lamp overhead -->
+    <div class="board-lamp-wrap">
+      <div class="board-lamp-cord"></div>
+      <div class="board-lamp-head"></div>
+    </div>
+    <div class="board-lamp-cone"></div>
+    <!-- Silhouette -->
+    <div class="board-light-beam"></div>
+
+    <div class="board-outer" style="position:relative;">
+      <!-- Silhouette inside board-outer so z-index stacking context works -->
+      <div class="board-silhouette">
+        <svg viewBox="0 0 220 500" xmlns="http://www.w3.org/2000/svg">
+          <!-- shadow cast on floor -->
+          <ellipse cx="110" cy="490" rx="80" ry="14" fill="rgba(0,0,0,0.7)"/>
+          <!-- body silhouette -->
+          <ellipse cx="110" cy="55" rx="28" ry="33" fill="#180808"/>
+          <path d="M70,48 Q55,35 45,60 Q38,85 50,110 Q65,130 90,135 L110,135 L130,135 Q155,130 170,110 Q182,85 175,60 Q165,35 150,48 Q138,30 110,28 Q82,30 70,48Z" fill="#180808" opacity=".95"/>
+          <path d="M55,115 Q30,140 25,190 Q20,240 28,290 L50,290 Q55,250 60,220 L90,280 Q95,350 93,420 L105,420 L107,290 L113,290 L115,420 L127,420 Q125,350 130,280 L160,220 Q165,250 170,290 L192,290 Q200,240 195,190 Q190,140 165,115 Q145,105 110,102 Q75,105 55,115Z" fill="#180808"/>
+          <path d="M93,420 Q88,460 85,500 L105,500 L107,420Z" fill="#180808"/>
+          <path d="M127,420 Q132,460 135,500 L115,500 L113,420Z" fill="#180808"/>
+          <path d="M100,115 Q90,160 92,210 Q93,250 95,290" stroke="rgba(139,0,0,.22)" stroke-width="8" fill="none"/>
+        </svg>
+      </div>
+      <div class="board-inner">
+        <div class="board-hdr">
+          <div class="board-hdr-title">CASE EVIDENCE</div>
+          <div class="board-hdr-sub">Documented Disinheritance &nbsp;·&nbsp; Pakistan &nbsp;·&nbsp; Reported &amp; Unreported</div>
+        </div>
+
+        <div class="pin-counter">Evidence pinned: <span id="pinCountNum">0</span> / 9</div>
+
+        <div class="board-canvas-wrap">
+          <canvas id="boardCanvas"></canvas>
+          <div class="board-pins" id="boardPins">
+
+            <div class="pin-card" style="--rot:-1.2deg;" onclick="void(0)">
+              <div class="pc-id">File 001 &nbsp;·&nbsp; KPK — Reported</div>
+              <div class="pc-title">57 Years in Court</div>
+              <div class="pc-loc">Tahira S. vs. Estate of Deceased Husband</div>
+              <div class="pc-body">Fighting for her late husband's property since the 1960s. Now in her 80s. Her words: "I will not stop unless I die." Adjourned over 200 times. Still active.</div>
+              <span class="pc-status ps-r">Ongoing · Active</span>
+            </div>
+
+            <div class="pin-card" style="--rot:.8deg;" onclick="void(0)">
+              <div class="pc-id">File 002 &nbsp;·&nbsp; Sindh — Unreported</div>
+              <div class="pc-title">The Quran Bride</div>
+              <div class="pc-loc">Moomal · Identity Protected · Feudal Sindh</div>
+              <div class="pc-body">Wed to the Quran at age 21. New dress. No ceremony. No husband. No children. No property. Now 54. Still in the same room. No case ever filed.</div>
+              <span class="pc-status ps-u">No Case Filed</span>
+            </div>
+
+            <div class="pin-card" style="--rot:1.5deg;" onclick="void(0)">
+              <div class="pc-id">File 003 &nbsp;·&nbsp; Punjab — Reported</div>
+              <div class="pc-title">The Forged Certificate</div>
+              <div class="pc-loc">Bibi Sajida · TI Pakistan</div>
+              <div class="pc-body">Four brothers applied for succession certificate, omitting all sisters. Bank account — 1.5 million rupees — cleared before daughters were told their father had died.</div>
+              <span class="pc-status ps-r">Filed · No Criminal Outcome</span>
+            </div>
+
+            <div class="pin-card" style="--rot:-2deg;" onclick="void(0)">
+              <div class="pc-id">File 004 &nbsp;·&nbsp; Punjab — Unreported</div>
+              <div class="pc-title">The Beaten Sisters</div>
+              <div class="pc-loc">Daughters of Pikhwan Baig · Dawn</div>
+              <div class="pc-body">Sisters hesitated to sign stamp paper. Brothers beat them. When husband intervened, they beat the couple's 11-year-old son. No FIR filed. Sisters eventually signed.</div>
+              <span class="pc-status ps-u">No FIR Filed</span>
+            </div>
+
+            <div class="pin-card" style="--rot:.5deg;" onclick="void(0)">
+              <div class="pc-id">File 005 &nbsp;·&nbsp; KPK — Reported</div>
+              <div class="pc-title">The Widow Huma</div>
+              <div class="pc-loc">Insaaf ki Talash · SOC Films / NCHR</div>
+              <div class="pc-body">Refused to surrender share and remarry into husband's family. Faced coercion, social boycott, and threats. Documented in LAS film series. Case partially unresolved.</div>
+              <span class="pc-status ps-p">Partially Resolved</span>
+            </div>
+
+            <div class="pin-card" style="--rot:-1.8deg;" onclick="void(0)">
+              <div class="pc-id">File 006 &nbsp;·&nbsp; Punjab/Sindh — Unreported</div>
+              <div class="pc-title">The CNIC Trap</div>
+              <div class="pc-loc">IGC Field Research · Multiple Districts</div>
+              <div class="pc-body">Families blocked daughters from CNIC registration when land digitization gave inheritance access. Girls also pulled from school. No cases filed. Family decisions.</div>
+              <span class="pc-status ps-u">Systemic · Never Filed</span>
+            </div>
+
+            <div class="pin-card" style="--rot:2.2deg;" onclick="void(0)">
+              <div class="pc-id">File 007 &nbsp;·&nbsp; Sindh — Unreported</div>
+              <div class="pc-title">Zubaida — Died Dependent</div>
+              <div class="pc-loc">LAS Documentation · Composite</div>
+              <div class="pc-body">12 kanals of land. She worked it for 40 years. Never registered in her name. Her sons inherited. She died in the same room she was born in. Nobody ever called it a crime.</div>
+              <span class="pc-status ps-u">Never Filed · Deceased</span>
+            </div>
+
+            <div class="pin-card" style="--rot:-1.1deg;" onclick="void(0)">
+              <div class="pc-id">File 008 &nbsp;·&nbsp; Balochistan — Reported</div>
+              <div class="pc-title">The Diaspora Daughters</div>
+              <div class="pc-loc">HRCP Documentation · Cross-border</div>
+              <div class="pc-body">Three sisters in the UK attempted to reclaim property in Balochistan after father's death. Brothers told them: "It has been sorted." No records accessible. Case pending.</div>
+              <span class="pc-status ps-r">Pending · Jurisdiction Unclear</span>
+            </div>
+
+            <div class="pin-card" style="--rot:1.3deg;" onclick="void(0)">
+              <div class="pc-id">File 009 &nbsp;·&nbsp; KPK — Unreported</div>
+              <div class="pc-title">The Mother Who Signed</div>
+              <div class="pc-loc">KPK Research Pattern · Documented</div>
+              <div class="pc-body">Signed on behalf of her daughter at the gathering. Said it was better for family unity. Daughter found out 22 years later. Mother said: "I thought it was the right thing." No case. No repair.</div>
+              <span class="pc-status ps-u">No Case Filed</span>
+            </div>
+
+          </div><!-- end board-pins -->
+        </div><!-- end board-canvas-wrap -->
+
+        <div class="board-quote">
+          <p>"The crime is not in the document. It is in the room where she was handed the pen and told it was love."</p>
+          <cite>— BLOODLINES Documentary Treatment</cite>
+        </div>
+      </div><!-- end board-inner -->
+    </div><!-- end board-outer -->
+  </div><!-- end wrap -->
+</section>
+
+<!-- ████ THE QUESTION ████ -->
+<section class="pg" id="pg-question" style="background:var(--blk);">
+  <div class="wrap">
+    <div class="lbl rv">Chapter 4 — The Question</div>
+    <h2 class="sh rv">THE <span>QUESTION</span></h2>
+    <p class="si rv">The final interview ends. One question. Forty voices answer.</p>
+    <div class="q-stage rv">
+      <div class="q-card-label">The Card — Face Down · Then Flipped</div>
+      <div class="q-card-text">"If you had known — on the day they put the pen in your hand — that you had the right to say no: would you have said it?"</div>
+    </div>
+    <div class="vote-wrap rv" id="voteWrap">
+      <div class="vote-col vote-no">
+        <div class="vote-label">NAHI</div>
+        <div class="vote-pct" id="vpNo">35%</div>
+        <div class="vote-sub">Said No / Would Not<br>Have Asked</div>
+      </div>
+      <div class="vote-divider">←——→</div>
+      <div class="vote-col vote-yes">
+        <div class="vote-label">HAAN</div>
+        <div class="vote-pct" id="vpYes">65%</div>
+        <div class="vote-sub">Said Yes / Would Have<br>Claimed Her Share</div>
+      </div>
+    </div>
+    <div class="vote-bar-wrap rv">
+      <div class="vote-bar"><div class="vote-bar-fill" id="voteBarFill"></div></div>
+    </div>
+    <div class="full-quote rv" style="margin-top:3rem;">
+      <p>"Some silences are not acceptance. They are exhaustion."</p>
+      <cite>— Chapter 4 Tagline, BLOODLINES</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ████ SURVEY FINDINGS ████ -->
+<section class="pg" id="pg-data" style="background:var(--nblk);">
+  <div class="wrap">
+    <div class="lbl rv">Part Ten — The Data</div>
+    <h2 class="sh rv">SURVEY <span>FINDINGS</span></h2>
+    <p class="si rv">Five dimensions of the same truth — from our original field survey across Punjab, Sindh, and KPK.</p>
+
+    <div class="survey-intro-bar rv">
+      <div class="sib-num">40</div>
+      <div class="sib-text">Women surveyed across three provinces. Interviews conducted in person. All names withheld. This is what they told us.</div>
+    </div>
+
+    <div class="survey-grid rv">
+
+      <div class="survey-card">
+        <div class="sc-accent"></div>
+        <div class="sc-num">~80%</div>
+        <div class="sc-title">Never Received Their Share</div>
+        <div class="sc-divider"></div>
+        <div class="sc-body">Despite the Prevention of Anti-Women Practices Act (2011), the overwhelming majority of surveyed women reported never receiving the inheritance they are legally entitled to. The law is on paper. The paper means little without enforcement.</div>
+        <div class="sc-source">EDI Research · Post-2011 field surveys</div>
+      </div>
+
+      <div class="survey-card">
+        <div class="sc-accent"></div>
+        <div class="sc-num">Faith ≠ Practice</div>
+        <div class="sc-title">Religious Identity & Inheritance</div>
+        <div class="sc-divider"></div>
+        <div class="sc-body">Families who self-identify as practicing Muslims show high rates of simultaneous denial of daughters' Quranic inheritance rights. Surah An-Nisa explicitly guarantees her share. The families knew. The share was withheld anyway. Faith and household practice diverge sharply in this space.</div>
+        <div class="sc-source">Survey data · Punjab, Sindh, KPK respondents</div>
+      </div>
+
+      <div class="survey-card">
+        <div class="sc-accent"></div>
+        <div class="sc-num">Unaware</div>
+        <div class="sc-title">The Law Nobody Told Her About</div>
+        <div class="sc-divider"></div>
+        <div class="sc-body">The majority of women surveyed were unaware that disinheriting them is a criminal offense under Pakistani law. When she does not know she has rights, she cannot fight for them. The information gap is not accidental — it is the mechanism.</div>
+        <div class="sc-source">Survey responses · Legal Aid Society Pakistan</div>
+      </div>
+
+      <div class="survey-card">
+        <div class="sc-accent"></div>
+        <div class="sc-num">The Enforcer</div>
+        <div class="sc-title">Who Applied the Pressure</div>
+        <div class="sc-divider"></div>
+        <div class="sc-body">The most common source of pressure to sign away or forgo inheritance was not a brother — it was a mother or mother-in-law. Women are simultaneously the primary victims and the primary enforcers of this system. It is passed down, not imposed from outside.</div>
+        <div class="sc-source">Field interviews · composite across all three provinces</div>
+      </div>
+
+      <div class="survey-card wide">
+        <div class="sc-accent"></div>
+        <div class="sc-num">Majority Support Reform</div>
+        <div class="sc-title">What the Survey Said About the Future</div>
+        <div class="sc-divider"></div>
+        <div class="sc-body">Majority of respondents — including male respondents — expressed support for stricter legal enforcement of women's inheritance rights. The strongest urgency scores were recorded for women who reported having been silenced during family inheritance discussions. People know this is wrong. The question is whether the legal system can catch up to what people already feel.</div>
+        <div class="sc-source">Survey data · all provinces · 2024 field research</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ████ TIMELINE ████ -->
+<section class="pg" id="pg-tl" style="background:var(--blk);">
+  <div class="wrap">
+    <div class="lbl rv">A Daughter's Life</div>
+    <h2 class="sh rv">A <span>DAUGHTER'S</span><br>LIFE</h2>
+    <p class="si rv">From birth to old age — what was taken, when, and how. This is not one woman. It is the composite of thousands.</p>
+    <div class="tl">
+      <div class="tli"><div class="tl-dot"></div><div class="tl-age">BIRTH</div><div class="tl-et">No Celebration</div><div class="tl-d">Pakistan records only 91 women for every 100 men. The gap begins here — with girls who receive less food, shorter breastfeeding, and less medical attention from birth. The disinheritance begins before any will is written.</div><div class="tl-n">Source: NIH / Pakistan Health Survey</div></div>
+      <div class="tli"><div class="tl-dot"></div><div class="tl-age">AGE 6</div><div class="tl-et">School, or Not</div><div class="tl-d">Her brother is enrolled in school. She may or may not be. Research documents that in households anticipating land reform, families pulled daughters from school — as if her education was a threat to the existing order.</div><div class="tl-n">Source: International Growth Centre field research</div></div>
+      <div class="tli"><div class="tl-dot"></div><div class="tl-age">AGE 19</div><div class="tl-et">The Wedding — and the "Share"</div><div class="tl-d">She is married. The family gives her a steel almirah, gold bangles, a refrigerator. They call it her inheritance. She feels grateful. Her brother will receive land at his own wedding. Nobody calls that a share.</div><div class="tl-n">Practice documented across Punjab, Sindh, KPK</div></div>
+      <div class="tli"><div class="tl-dot"></div><div class="tl-age">AGE 34</div><div class="tl-et">Her Father Dies</div><div class="tl-d">Brothers call a meeting three days after the funeral. She asks about the property. The room goes cold. Within 30 days, the transfer is complete. She does not know she could have challenged it.</div><div class="tl-n">Composite from Legal Aid Society case files</div></div>
+      <div class="tli"><div class="tl-dot"></div><div class="tl-age">AGE 34</div><div class="tl-et">The Stamp Paper</div><div class="tl-d">At the next family gathering — Eid — a stamp paper appears. Sign here, her brother says. Just a formality. Her mother is in the kitchen. She signs. She does not know what she has signed.</div></div>
+      <div class="tli"><div class="tl-dot"></div><div class="tl-age">AGE 40</div><div class="tl-et">The Lawyer, the Case, the Cost</div><div class="tl-d">She goes to a lawyer. She has a case. That week, her children stop being invited to cousins' weddings. Her mother stops calling. She drops the case. Not because she was wrong — because the cost was her entire family.</div><div class="tl-n">Based on Subject 02</div></div>
+      <div class="tli"><div class="tl-dot"></div><div class="tl-age">AGE 57</div><div class="tl-et">Her Husband Dies</div><div class="tl-d">No property was ever in her name. The house belonged to him. Now it belongs to their sons. She has nothing with her name on it. No deed. No pension. She is dependent. She is invisible. She is completely legal.</div><div class="tl-n">Source: The Borgen Project / Pakistan pension data</div></div>
+      <div class="tli"><div class="tl-dot"></div><div class="tl-age">AGE 72</div><div class="tl-et">One Room in Someone Else's House</div><div class="tl-d">She lives in one room in her son-in-law's house. He is kind. She is grateful. But gratitude is not the same as belonging. Forty years ago, in a room full of people she loved, she signed a paper she did not understand.</div><div class="tl-n">Based on Subject 03</div></div>
+      <div class="tli"><div class="tl-dot"></div><div class="tl-age">STILL</div><div class="tl-et">Waiting for Nothing She Can Name</div><div class="tl-d">"I don't want the land anymore. I just want my daughter to know she can ask for it."</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ THE CLOSING LETTER ████ -->
+<section class="pg" id="pg-letter" style="background:var(--nblk);text-align:center;">
+  <div class="wrap">
+    <div class="lbl rv" style="justify-content:center;">Chapter 5 — The Letter</div>
+    <h2 class="sh rv" style="text-align:center;">THE <span>CLOSING<br>LETTER</span></h2>
+    <p class="si rv" style="margin-left:auto;margin-right:auto;text-align:center;">The data fades. Screen goes dark. A single sheet appears. The letter types itself, line by line. As if being written in real time.</p>
+    <div class="letter-paper rv">
+      <div class="letter-to">To the women:</div>
+      <div class="letter-body">You were not forgotten by accident. You were erased by habit. By silence passed down like furniture. You asked. You were told to be grateful. Some of you stopped asking. This is not your shame to carry.</div>
+      <div class="letter-to" style="margin-top:2rem;">To the men:</div>
+      <div class="letter-body">To the fathers who loved their daughters and still signed their sons' names alone. To the brothers who accepted what was never only theirs. To the husbands who inherited and never asked what she left behind.</div>
+      <div class="letter-body">This is not an accusation. It is an invitation. There is still time to put her name on the paper.</div>
+      <div class="letter-sig">"Her blood built this. Her name belongs here."</div>
+    </div>
+    <div class="laws-list rv">
+      <div class="law-row"><div class="law-icon">📖</div><div class="law-txt"><strong>The Quran</strong> — Surah An-Nisa guarantees daughters half their brother's inheritance share. This has been the law of this land for over 1,400 years.</div></div>
+      <div class="law-row"><div class="law-icon">⚖</div><div class="law-txt"><strong>The Constitution of Pakistan</strong> — Articles 23 and 25 guarantee equal property rights without discrimination on the basis of sex.</div></div>
+      <div class="law-row"><div class="law-icon">📋</div><div class="law-txt"><strong>The Prevention of Anti-Women Practices Act, 2011</strong> — makes disinheriting a woman a criminal offense, punishable by 5–10 years in prison. Near zero prosecutions recorded to date.</div></div>
+    </div>
+    <div class="big-stat rv">97%</div>
+    <div class="big-stat-sub rv">inherited nothing</div>
+    <div class="rv" style="font-size:clamp(1.3rem,3vw,2rem);font-style:italic;color:var(--cream);line-height:1.6;max-width:560px;margin:0 auto 3rem;">"Ask her if she received it."</div>
+    <div class="res-box rv">
+      <div class="res-hdr">If You Have Been Denied Your Inheritance</div>
+      <div class="res-row"><div class="res-arr">→</div><div><div class="res-n">Legal Aid Society Pakistan</div><div class="res-d">Free legal help for inheritance disputes across Pakistan</div><a class="res-a" href="https://las.org.pk" target="_blank">las.org.pk</a></div></div>
+      <div class="res-row"><div class="res-arr">→</div><div><div class="res-n">AGHS Legal Aid Cell — Lahore</div><div class="res-d">Women's rights legal support and case filing</div><a class="res-a" href="tel:04235761999">042-35761999</a></div></div>
+      <div class="res-row"><div class="res-arr">→</div><div><div class="res-n">Aurat Foundation</div><div class="res-d">Research, advocacy, and women's rights support</div><a class="res-a" href="https://aurat.org" target="_blank">aurat.org</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ CREDITS ████ -->
+<section id="pg-credits">
+  <div class="wrap">
+    <div class="cred-main">BLOODLINES</div>
+    <div class="cred-sub">Daughter by Blood. Stranger by Will. · 2024</div>
+    <div class="cred-section">Directed &amp; Researched By</div>
+    <div class="cred-grid">
+      <div class="cp"><div class="cp-av">YF</div><div class="cp-name">Yusra Farooq</div><div class="cp-role">Director &amp; Researcher</div></div>
+      <div class="cp"><div class="cp-av">AZ</div><div class="cp-name">Aabgeen Zahra</div><div class="cp-role">Writer &amp; Voice Producer</div></div>
+      <div class="cp"><div class="cp-av">HE</div><div class="cp-name">Habiba Ejaz</div><div class="cp-role">Survey Design &amp; Data</div></div>
+      <div class="cp"><div class="cp-av">RR</div><div class="cp-name">Rida Rauf</div><div class="cp-role">Interview &amp; Editorial</div></div>
+    </div>
+    <div class="red-rule" style="max-width:280px;margin:2rem auto;"></div>
+    <div class="cred-ack">
+      To our parents — who raised us to ask questions even when the answers were uncomfortable.<br><br>
+      To every participant who gave their time, their honesty, and their trust to this research.<br><br>
+      To the women who have never been thanked for what they quietly gave up.
+    </div>
+    <div class="cred-section">The Women Who Spoke</div>
+    <p style="font-family:var(--mono);font-size:.57rem;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;line-height:2;">Their names are withheld by choice.<br>Their words are not.</p>
+    <div class="cred-section">Sources</div>
+    <div class="cred-txt">Legal Aid Society Pakistan · SOC Films · NCHR<br>Musawah · International Growth Centre<br>Transparency International Pakistan<br>Pakistan DHS 2017–18 · Gallup &amp; Gilani Pakistan<br>EDI Research · IRIN / The New Humanitarian<br>World Economic Forum Gender Gap Report 2021<br>Human Rights Commission of Pakistan · Dawn · HRCP</div>
+    <div style="margin-top:4rem;">
+      <div class="cred-final-quote">BLOODLINES</div>
+      <div class="cred-final-sub">Daughter by Blood. Stranger by Will.</div>
+    </div>
+    <div style="margin-top:3rem;opacity:.07;font-family:var(--display);font-size:5rem;letter-spacing:.1em;color:var(--red);">BLOODLINES</div>
+  </div>
+</section>
+
+<script>
+// ─── CURSOR ───
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop);})();
+
+// ─── PROGRESS + NAV ───
+window.addEventListener('scroll',()=>{
+  document.getElementById('prog').style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%';
+  document.getElementById('nav').classList.toggle('up',scrollY>innerHeight*.8);
+});
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+
+// ─── REVEAL ───
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:.07});
+document.querySelectorAll('.rv,.rv2,.tli').forEach(el=>ro.observe(el));
+
+// ─── VOTE BAR ───
+const vbObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){document.getElementById('voteBarFill').style.width='65%';vbObs.disconnect();}}),{threshold:.3});
+const vw=document.getElementById('voteWrap');if(vw)vbObs.observe(vw);
+
+// ═══════════════════════════════════════════════════
+//  PRE-TITLE CRIME BOARD INTRO
+// ═══════════════════════════════════════════════════
+const INTRO_PINS=[
+  {title:'57 YEARS IN COURT',body:'Still fighting. 81 years old.',x:'8%',y:'15%'},
+  {title:'THE QURAN BRIDE',body:'Wed to a book at 21.',x:'72%',y:'10%'},
+  {title:'THE FORGED CERTIFICATE',body:'1.5M cleared before she knew.',x:'18%',y:'55%'},
+  {title:'THE BEATEN SISTERS',body:'They signed. They had to.',x:'62%',y:'58%'},
+  {title:'DIED DEPENDENT',body:'12 kanals. Never hers.',x:'38%',y:'72%'},
+  {title:'THE DIASPORA DAUGHTERS',body:'"It has been sorted."',x:'80%',y:'38%'},
+];
+
+const introEl=document.getElementById('pg-intro');
+const introPins=document.getElementById('introPins');
+const introCanvas=document.getElementById('introCanvas');
+const iCtx=introCanvas.getContext('2d');
+let introPinEls=[];
+
+function sizeIntroCanvas(){
+  introCanvas.width=introEl.offsetWidth;
+  introCanvas.height=introEl.offsetHeight;
+}
+
+function spawnIntroPins(){
+  sizeIntroCanvas();
+  INTRO_PINS.forEach((p,i)=>{
+    const div=document.createElement('div');
+    div.className='ipin';
+    div.style.cssText=`left:${p.x};top:${p.y};--rot:${(Math.random()*6-3).toFixed(1)}deg;animation:pinDrop .5s cubic-bezier(.34,1.56,.64,1) ${1.5+i*.55}s forwards;`;
+    div.innerHTML=`<div class="ipin-id">FILE ${String(i+1).padStart(3,'0')}</div><div class="ipin-title">${p.title}</div><div class="ipin-body">${p.body}</div>`;
+    introPins.appendChild(div);
+    introPinEls.push({el:div,x:p.x,y:p.y,spawned:false,spawnTime:1500+i*550});
+  });
+  // inject keyframe
+  const st=document.createElement('style');
+  st.textContent=`@keyframes pinDrop{0%{opacity:0;transform:rotate(var(--rot)) translateY(-30px) scale(.7);}60%{opacity:1;transform:rotate(var(--rot)) translateY(4px) scale(1.05);}100%{opacity:1;transform:rotate(var(--rot)) translateY(0) scale(1);}}`;
+  document.head.appendChild(st);
+
+  // draw strings progressively
+  let stringsDrawn=0;
+  function tryDrawStrings(){
+    iCtx.clearRect(0,0,introCanvas.width,introCanvas.height);
+    const pins=introPins.querySelectorAll('.ipin');
+    const visiblePins=Array.from(pins).filter(p=>parseFloat(getComputedStyle(p).opacity)>0.1);
+    if(visiblePins.length<2){setTimeout(tryDrawStrings,200);return;}
+    iCtx.strokeStyle='rgba(176,48,48,0.45)';iCtx.lineWidth=1;iCtx.setLineDash([4,6]);
+    for(let i=0;i<visiblePins.length-1;i++){
+      const a=visiblePins[i].getBoundingClientRect();
+      const b=visiblePins[i+1].getBoundingClientRect();
+      const ox=introEl.getBoundingClientRect().left;
+      const oy=introEl.getBoundingClientRect().top;
+      const ax=a.left+a.width/2-ox, ay=a.top+a.height/2-oy;
+      const bx=b.left+b.width/2-ox, by=b.top+b.height/2-oy;
+      const cp1x=ax+(bx-ax)*.3, cp1y=ay+40;
+      const cp2x=ax+(bx-ax)*.7, cp2y=by+40;
+      iCtx.beginPath();iCtx.moveTo(ax,ay);iCtx.bezierCurveTo(cp1x,cp1y,cp2x,cp2y,bx,by);iCtx.stroke();
+    }
+    if(visiblePins.length<INTRO_PINS.length)setTimeout(tryDrawStrings,600);
+  }
+  setTimeout(tryDrawStrings,2500);
+}
+
+function dismissIntro(){
+  introEl.classList.add('dismissed');
+  setTimeout(()=>{introEl.style.display='none';document.body.style.overflow='';},1200);
+}
+
+
+
+// pause body scroll during intro
+document.body.style.overflow='hidden';
+
+window.addEventListener('load',()=>{
+  spawnIntroPins();
+  // auto-dismiss after 12s if user doesn't click
+  setTimeout(()=>{if(introEl && !introEl.classList.contains('dismissed'))dismissIntro();},12000);
+});
+
+// ═══════════════════════════════════════════════════
+//  CRIME BOARD — PROGRESSIVE PIN REVEAL
+// ═══════════════════════════════════════════════════
+const boardPins=document.querySelectorAll('#boardPins .pin-card');
+let pinsRevealed=0;
+const pinCounter=document.getElementById('pinCountNum');
+
+const pinObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting && !e.target.classList.contains('pinned')){
+      setTimeout(()=>{
+        e.target.classList.add('pinned');
+        pinsRevealed++;
+        if(pinCounter)pinCounter.textContent=pinsRevealed;
+        drawBoardStrings();
+      }, pinsRevealed*220);
+    }
+  });
+},{threshold:.1,rootMargin:'0px 0px -60px 0px'});
+boardPins.forEach(p=>pinObs.observe(p));
+
+function drawBoardStrings(){
+  const cvs=document.getElementById('boardCanvas');
+  const wrap=cvs.parentElement;
+  cvs.width=wrap.offsetWidth;cvs.height=wrap.offsetHeight;
+  const ctx=cvs.getContext('2d');
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  const pinned=Array.from(boardPins).filter(p=>p.classList.contains('pinned'));
+  if(pinned.length<2)return;
+  ctx.strokeStyle='rgba(176,48,48,0.35)';ctx.lineWidth=1;ctx.setLineDash([5,8]);
+  for(let i=0;i<pinned.length-1;i++){
+    const a=pinned[i].getBoundingClientRect();
+    const b=pinned[i+1].getBoundingClientRect();
+    const ox=wrap.getBoundingClientRect().left;
+    const oy=wrap.getBoundingClientRect().top;
+    const ax=a.left+a.width/2-ox,ay=a.top+14-oy;
+    const bx=b.left+b.width/2-ox,by=b.top+14-oy;
+    ctx.beginPath();ctx.moveTo(ax,ay);
+    ctx.bezierCurveTo(ax+(bx-ax)*.3,ay+35,ax+(bx-ax)*.7,by+35,bx,by);
+    ctx.stroke();
+  }
+}
+
+// ─── MODAL DATA ───
+const MD=[
+  {n:'97%',t:'Women Who Did Not Inherit Land or Housing',b:'The Pakistan Demographic and Health Survey 2017–18 found 97% of women did not inherit land or a house. This spans all provinces, income levels, and education levels. In a country where inheritance is guaranteed by both religious law and the Constitution, this represents one of the largest documented gaps between legal promise and lived reality in South Asia.',s:'Pakistan Demographic & Health Survey 2017–18 · USAID / Government of Pakistan'},
+  {n:'80%',t:'Never Received Their Legal Share After 2011',b:'The Prevention of Anti-Women Practices Act was passed in 2011 to criminalize disinheritance. EDI Research surveys found over 80% of women still reported never receiving their legally guaranteed share. The law changed the statute. It did not change the household.',s:'Economic Development Institute (EDI) Research · Post-2011 field surveys'},
+  {n:'35%',t:'Openly Admit Women Receive No Inheritance',b:'Gallup & Gilani Pakistan found 35% of respondents openly acknowledged women in their household receive no inheritance share. Women are 22% more likely than men to report this — suggesting they are acutely aware of the injustice while living inside it.',s:'Gallup & Gilani Pakistan National Survey on Women\'s Inheritance'},
+  {n:'70%',t:'Of Rural Working Women Are in Agriculture',b:'Approximately 70% of rural working women in Pakistan are employed in agriculture — farming, harvesting, and maintaining land that feeds families and generates income. Yet only 2% own the land they work.',s:'International Growth Centre (IGC) · Pakistan rural women and land studies'},
+  {n:'2%',t:'Of Those Women Own the Land They Farm',b:'Of the 70% of rural women who work in agriculture, only 2% own the land. A woman plants seeds in soil that will be inherited by a man who may never have touched it.',s:'International Growth Centre (IGC) · Pakistan rural women and land studies'},
+  {n:'10,000',t:'Estimated Brides of the Quran in Sindh Alone',b:'IRIN field reports estimated at least 10,000 women in Sindh alone had been wed to the Quran — a ceremony preventing them from inheriting, marrying, or having children. The practice carries a 7-year prison sentence. Prosecutions: near zero.',s:'IRIN / The New Humanitarian field report · 2007 estimate · Sindh province'},
+  {n:'57 YRS',t:'One Woman\'s Court Battle — Still Active',b:'Documented by the Legal Aid Society, Tahira S. has been fighting for her late husband\'s estate for 57 years. Now in her 80s. Her case has been adjourned over 200 times. Her words: "All of them tell me nothing will come of it. But I will not stop fighting unless I die."',s:'Legal Aid Society Pakistan case archive · SOC Films / NCHR documentary series'},
+  {n:'~0',t:'Prosecutions Under the 2011 Act for Disinheritance',b:'Despite covering 220 million people in a country where 80–97% of women report non-compliance with inheritance law, legal aid organizations document near-zero prosecutions for disinheritance. Filing requires a woman to complain against her own family.',s:'LAS Pakistan · AGHS Legal Aid Cell · Human Rights Commission of Pakistan'},
+  {n:'153rd',t:'Pakistan\'s Global Gender Gap Rank Out of 156',b:'The WEF 2021 Global Gender Gap Report ranked Pakistan 153rd out of 156 countries — only three countries ranked lower. The index measures economic participation, education, health, and political empowerment.',s:'World Economic Forum Global Gender Gap Report 2021'}
+];
+
+const mov=document.getElementById('mov');
+function openM(i){const d=MD[i];document.getElementById('mNum').textContent=d.n;document.getElementById('mTit').textContent=d.t;document.getElementById('mBod').textContent=d.b;document.getElementById('mSrc').textContent='Source: '+d.s;mov.classList.add('open');document.body.style.overflow='hidden';}
+function closeM(e){if(!e||e.target===mov||e.target.classList.contains('mcl')){mov.classList.remove('open');document.body.style.overflow='';}}
+
+// Data squares
+function togSq(el){const o=el.classList.contains('open');document.querySelectorAll('.sq').forEach(s=>s.classList.remove('open'));if(!o)el.classList.add('open');}
+
+// ─── INTERVIEW DATA ───
+const SD=[
+  {ch:'Chapter 1 — The Deed',name:'SUBJECT 01 — "I SIGNED IT MYSELF"',tag:'"The document was signed at a family gathering — in a room full of love. That is the genius of it."',meta:'Punjab · Late 40s · Voice anonymized · Identity protected',qs:[
+    {q:'When did you find out you had a right to inherit?',a:'I found out last year. My daughter told me — she read something on her phone. She showed me. I sat with it for a long time. I had signed that paper twenty-three years ago.'},
+    {q:'What did they tell you the paper was?',a:'They said it was just a formality. They said you are our sister, not a stranger, we will always look after you. My brother was smiling. My mother was serving tea. I signed.'},
+    {q:'What did you feel when you understood?',a:'Nothing, at first. Then something like embarrassment. As if I had been foolish. Then anger. But at whom? My brother? My mother? Myself? I do not know. I still do not know.'},
+    {q:'What do you want to say to your daughter?',a:'Do not sign anything you do not understand. Do not sign because someone is smiling. Do not sign because the room is full of people you love. A pen in your hand is not the same as love in a room.'}
+  ]},
+  {ch:'Chapter 2 — The Silence',name:'SUBJECT 02 — "I TRIED TO FIGHT"',tag:'"The inheritance was never discussed. That was the decision."',meta:'KPK · Age 38 · Voice anonymized · Identity protected',qs:[
+    {q:'What happened when your father died?',a:'My brothers called a meeting. Three days after the funeral. I said I wanted to know about the property. The room went cold. My eldest brother looked at me like I had said something obscene.'},
+    {q:'What did they call you?',a:'They said I was greedy. I heard the word greedy seventeen times in one afternoon. They said I had a husband, I had a home, what more did I want. They said the neighbors would talk.'},
+    {q:'Did you fight it legally?',a:'I went to a lawyer. He said I had a strong case. I went back to tell my brothers. That week my children stopped being invited to cousins\' weddings. My mother stopped calling. I dropped the case. Not because I was wrong. Because I could not lose my entire family to be right.'},
+    {q:'What do you want understood?',a:'The punishment for asking is the same as the punishment for taking. They make it cost the same. That is not an accident. That is how the system stays in place.'}
+  ]},
+  {ch:'Chapter 4 — The Reckoning',name:'SUBJECT 03 — "IT IS TOO LATE FOR ME"',tag:'"Some silences are not acceptance. They are exhaustion."',meta:'Sindh · Age 67 · Voice anonymized · Identity protected',qs:[
+    {q:'How is your life today?',a:'I live in my son-in-law\'s house. In one room. I am grateful he is kind. But gratitude is not the same as belonging. I had a father. He had land. I was his daughter. These are facts. But I live on someone\'s grace.'},
+    {q:'If you had received your share, what would have changed?',a:'I would have had a door. My own door. That is all I think about now. Not money. Not land. Just a door that was mine. That I could open and close myself. Without asking.'},
+    {q:'Did you ever try to claim your share?',a:'I thought about it for a long time. But I was afraid my brothers would stop letting my children come to family gatherings. I was afraid of becoming a stranger in my own bloodline. And so I stayed quiet. I am still quiet.'},
+    {q:'What do you want to say to your granddaughter?',a:'Ask for it. There is no need to be afraid. It is your right. God gave it. No one can take it unless you give it away yourself. Do not give it away. I gave it away. You do not have to.'}
+  ]},
+  {ch:'Expert Testimony',name:'ATTORNEY — LEGAL AID SOCIETY',tag:'"The system does not need to say no. It just needs to say not yet, forever."',meta:'Lahore · 14 Years Practice · Women\'s Property Law · Name withheld',qs:[
+    {q:'How many cases like this do you see?',a:'Every single week I see women who were disinherited before they understood what inheritance was. The document was signed at a family gathering — at a wedding, at Eid. In a room full of love. That is the genius of the system. The crime happens inside celebration.'},
+    {q:'Did the 2011 law change anything?',a:'The law is good. The enforcement is non-existent. It requires a woman to file a complaint against her own family, survive the social consequences, afford years of litigation, and then perhaps win. Most do not begin. Those who begin, most do not finish.'},
+    {q:'One case you still remember.',a:'A woman I will call Tahira. She has been fighting for her late husband\'s property for fifty-seven years. Still fighting. She told me last year: they keep saying nothing will come of it. But I will not stop unless I die. She is eighty-one years old.'},
+    {q:'What advice do you give a woman watching this?',a:'Your signature is a legal document. Before you sign anything at any family occasion, ask what it says. Ask a lawyer. You are allowed to say I need time. You are allowed to say I need to understand this first. You are allowed to say no. That no is legal. That no is yours.'}
+  ]}
+];
+
+let cS=0,cQ=null,typing=false,tT=null,spk=false;
+function selS(i,btn){
+  cS=i;cQ=null;
+  document.querySelectorAll('.sj').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  const s=SD[i];
+  document.getElementById('vpCh').textContent=s.ch;
+  document.getElementById('vpName').textContent=s.name;
+  document.getElementById('vpTag').textContent=s.tag;
+  document.getElementById('vpMeta').textContent=s.meta;
+  const qb=document.getElementById('qBtns');qb.innerHTML='';
+  s.qs.forEach((_,qi)=>{const b=document.createElement('button');b.className='qb';b.textContent='Q'+(qi+1);b.onclick=()=>selQ(qi,b);qb.appendChild(b);});
+  document.getElementById('qaQT').textContent='';
+  document.getElementById('qcur').style.display='none';
+  document.getElementById('qaA').textContent='';
+  document.getElementById('hearBtn').style.display='none';
+  document.getElementById('vstat').textContent='';
+  stopSpk();
+}
+function selQ(qi,btn){
+  if(typing)return;cQ=qi;
+  document.querySelectorAll('.qb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  stopSpk();typeQ(SD[cS].qs[qi]);
+}
+function typeQ(qa){
+  const qt=document.getElementById('qaQT'),ae=document.getElementById('qaA'),cur=document.getElementById('qcur'),hb=document.getElementById('hearBtn');
+  qt.textContent='';ae.textContent='';hb.style.display='none';cur.style.display='inline-block';typing=true;let i=0;
+  (function t(){if(i<qa.q.length){qt.textContent+=qa.q[i++];tT=setTimeout(t,26);}else{cur.style.display='none';setTimeout(()=>typeA(qa.a),350);}})();
+}
+function typeA(txt){
+  const ae=document.getElementById('qaA');ae.innerHTML='';const ws=txt.split(' ');let i=0;
+  (function t(){if(i<ws.length){const s=document.createElement('span');s.textContent=(i>0?' ':'')+ws[i++];ae.appendChild(s);tT=setTimeout(t,57);}else{typing=false;document.getElementById('hearBtn').style.display='inline-flex';}})();
+}
+function speakA(){
+  if(!('speechSynthesis' in window)){document.getElementById('vstat').textContent='Not supported in this browser.';return;}
+  if(spk){stopSpk();return;}if(cQ===null)return;
+  const txt=SD[cS].qs[cQ].a,u=new SpeechSynthesisUtterance(txt);
+  u.rate=.87;u.pitch=1.05;
+  const fv=(speechSynthesis.getVoices()||[]).find(v=>/(female|woman|zira|samantha|victoria|karen|moira|tessa|fiona)/i.test(v.name));
+  if(fv)u.voice=fv;
+  u.onstart=()=>{spk=true;const b=document.getElementById('hearBtn');b.classList.add('sp');b.innerHTML='<svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg> Stop';document.getElementById('vstat').textContent='Speaking…';};
+  u.onend=u.onerror=()=>{spk=false;const b=document.getElementById('hearBtn');b.classList.remove('sp');b.innerHTML='<svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg> Hear This';document.getElementById('vstat').textContent='';};
+  speechSynthesis.speak(u);
+}
+function stopSpk(){if('speechSynthesis' in window)speechSynthesis.cancel();spk=false;const b=document.getElementById('hearBtn');if(b){b.classList.remove('sp');b.innerHTML='<svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg> Hear This';}document.getElementById('vstat').textContent='';}
+
+// Init
+selS(0,document.querySelector('.sj'));
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+</script>
+</body>
+</html>
